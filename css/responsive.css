@@ -1,0 +1,58 @@
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  header, nav, .podvodnica-hud, .mehurcheta-sloi, .svetlina-lachi, section:not(#test), #testVaprosi, .btn-restart, .ime-input-red button, footer {
+    display: none !important;
+  }
+  #test {
+    border: none !important;
+    box-shadow: none !important;
+  }
+  .diploma-box {
+    border: 4px solid #073b4c !important;
+    padding: 40px !important;
+  }
+}
+
+@media (max-width: 840px) {
+  .brqg-blok {
+    grid-template-columns: 1fr;
+  }
+  .more-uvod-blok {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 650px) {
+  header h1 {
+    font-size: 30px;
+  }
+  .hero-stat-lenta {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .top-bar {
+    justify-content: center;
+  }
+  .sloi-detali,
+  .veriga-info {
+    grid-template-columns: 1fr;
+  }
+  .sloi-detali img,
+  .veriga-info img {
+    width: 100%;
+    height: 150px;
+  }
+  .pamet-mreja {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .vapros-goren {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .vapros-snimka {
+    width: 100%;
+    height: 130px;
+  }
+}

@@ -1,0 +1,373 @@
+/* Мини игри */
+.igri-tabove {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 18px 0;
+}
+
+.igra-tab {
+  padding: 10px 16px;
+  border: 2px solid var(--ocean-mid);
+  background-color: white;
+  color: var(--ocean-deep);
+  border-radius: 10px;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: all 0.15s ease;
+}
+
+body.tamna-tema .igra-tab {
+  background-color: #102a43;
+  border-color: #48cae4;
+  color: #90e0ef;
+}
+
+.igra-tab.aktiven,
+.igra-tab:hover {
+  background-color: var(--ocean-mid);
+  color: white;
+}
+
+.igra-panel {
+  display: none;
+}
+
+.igra-panel.aktiven {
+  display: block;
+}
+
+.igra-tablo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  background-color: #e7f5ff;
+  border: 1.5px solid #74c0fc;
+  padding: 10px 15px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+body.tamna-tema .igra-tablo {
+  background-color: #102a43;
+  border-color: #2b5b84;
+}
+
+.chistota-bar-box {
+  background-color: #d0ebff;
+  border-radius: 999px;
+  height: 14px;
+  overflow: hidden;
+  margin-bottom: 10px;
+  border: 1px solid #74c0fc;
+}
+
+#chistotaBar {
+  height: 100%;
+  width: 20%;
+  background: linear-gradient(90deg, var(--sand-gold), var(--ocean-bright));
+  transition: width 0.25s ease;
+}
+
+#morePole {
+  position: relative;
+  height: 350px;
+  border-radius: 14px;
+  border: 3px solid var(--ocean-deep);
+  overflow: hidden;
+  background-color: #0077b6;
+  background-size: cover;
+  background-position: center;
+  user-select: none;
+}
+
+.more-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 70, 110, 0.22) 0%, rgba(0, 40, 75, 0.44) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.more-lokaciq-etiket {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  background-color: rgba(7, 32, 48, 0.84);
+  color: #fff3b0;
+  padding: 4px 11px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  z-index: 4;
+}
+
+.more-start-ekran {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background-color: rgba(6, 26, 64, 0.78);
+  backdrop-filter: blur(4px);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  gap: 12px;
+}
+
+.pada6t-predmet {
+  position: absolute;
+  font-size: 35px;
+  cursor: pointer;
+  z-index: 3;
+  touch-action: manipulation;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.45));
+  transition: transform 0.1s ease;
+}
+
+.pada6t-predmet:hover {
+  transform: scale(1.18);
+}
+
+.plava6t-tekst {
+  position: absolute;
+  font-weight: 800;
+  font-size: 16px;
+  z-index: 6;
+  pointer-events: none;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
+  animation: nagoreIzchezvane 0.8s ease forwards;
+}
+
+@keyframes nagoreIzchezvane {
+  0% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-28px); }
+}
+
+.tresene-pole {
+  animation: tresene 0.3s ease;
+}
+
+@keyframes tresene {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+.btn-igra {
+  background-color: var(--sand-gold);
+  color: var(--ink-dark);
+  border: none;
+  padding: 10px 18px;
+  border-radius: 9px;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.15s ease, background-color 0.2s ease;
+}
+
+.btn-igra:hover {
+  background-color: #ffe08a;
+  transform: translateY(-1px);
+}
+
+.pamet-mreja {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.pamet-karta {
+  perspective: 600px;
+  height: 126px;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.pamet-vatreshna {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.45s;
+  transform-style: preserve-3d;
+}
+
+.pamet-karta.obarnata .pamet-vatreshna,
+.pamet-karta.poznata .pamet-vatreshna {
+  transform: rotateY(180deg);
+}
+
+.pamet-lico,
+.pamet-grab {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--ocean-mid);
+}
+
+.pamet-grab {
+  background:
+    linear-gradient(rgba(0, 80, 120, 0.52), rgba(0, 50, 85, 0.72)),
+    url("https://commons.wikimedia.org/wiki/Special:FilePath/Bolata_E2.jpg?width=640");
+  background-size: cover;
+  background-position: center;
+  color: white;
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.pamet-lico {
+  background-color: #f0f9fd;
+  transform: rotateY(180deg);
+  padding: 5px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-dark);
+}
+
+.pamet-lico img {
+  width: 100%;
+  height: 82px;
+  object-fit: cover;
+  border-radius: 7px;
+  margin-bottom: 3px;
+}
+
+.pamet-karta.poznata .pamet-lico {
+  border-color: #119da4;
+  background-color: #e6fcf5;
+}
+
+.sloi-igra-kutiq {
+  background-color: var(--soft-panel);
+  border: 1.5px solid #90d5ec;
+  border-radius: 14px;
+  padding: 20px;
+  text-align: center;
+}
+
+body.tamna-tema .sloi-igra-kutiq {
+  border-color: #2b5b84;
+}
+
+.sloi-karta-snimka {
+  width: 220px;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 2px solid var(--ocean-mid);
+  margin: 0 auto 10px auto;
+  display: block;
+}
+
+.sloi-butoni {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.btn-sloi-goren,
+.btn-sloi-dalbok {
+  padding: 12px 18px;
+  border: none;
+  border-radius: 10px;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 14px;
+  color: white;
+  cursor: pointer;
+  min-width: 215px;
+  touch-action: manipulation;
+  transition: transform 0.15s ease, opacity 0.2s ease;
+}
+
+.btn-sloi-goren {
+  background-color: #0096c7;
+}
+
+.btn-sloi-dalbok {
+  background-color: #061a40;
+}
+
+.btn-sloi-goren:hover:not(:disabled),
+.btn-sloi-dalbok:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.gatanka-kutiq {
+  background-color: var(--soft-panel);
+  border: 1.5px solid #90d5ec;
+  border-radius: 14px;
+  padding: 20px;
+  text-align: center;
+}
+
+body.tamna-tema .gatanka-kutiq {
+  border-color: #2b5b84;
+}
+
+.gatanka-snimka-box {
+  width: 225px;
+  height: 148px;
+  margin: 0 auto 12px auto;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 2px solid var(--ocean-mid);
+  position: relative;
+}
+
+.gatanka-snimka-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: filter 0.4s ease, transform 0.4s ease;
+}
+
+.gatanka-zamaglena {
+  filter: blur(12px) brightness(0.75);
+  transform: scale(1.1);
+}
+
+.gatanka-opcii {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+/* Канвас за играта с делфина */
+#delfinKanvas {
+  width: 100%;
+  height: 320px;
+  display: block;
+  border-radius: 14px;
+  border: 3px solid var(--ocean-deep);
+  background: linear-gradient(180deg, #0096c7 0%, #023e8a 65%, #03045e 100%);
+  cursor: pointer;
+  touch-action: manipulation;
+}

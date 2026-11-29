@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Животът в Черно море — Проект на 6В клас</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/games.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/fallback.js"></script>
+</head>
+<body>
+
+  <div class="svetlina-lachi"></div>
+  <div class="mehurcheta-sloi" id="mehurchetaSloi"></div>
+  <div id="skrolProgres"></div>
+
+  <!-- Жив подводен индикатор за дълбочина и сонар -->
+  <div class="podvodnica-hud" id="podvodnicaHud">
+    <div class="hud-danni">
+      <span class="hud-dalbochina" id="hudDalbochina">🤿 0 м (1 atm)</span>
+      <span class="hud-zona" id="hudZona">☀️ Слънчева повърхност • 23°C</span>
+    </div>
+    <button class="hud-sonar-btn" onclick="pusniSonarImpuls()" data-prevod="btnSonarHud">📡 Сонар</button>
+  </div>
+
+  <!-- Начален банер -->
+  <header id="nachalo">
+    <div class="top-bar">
+      <div class="rang-znachka" id="rangZnachka">🌱 Ранг: Начинаещ на плажа</div>
+      <div class="top-butoni">
+        <button class="top-btn" id="zvukBtn" onclick="smeniZvuk()">🔊 Звук: ВКЛ</button>
+        <button class="top-btn" id="temaBtn" onclick="smeniTema()">🌙 Тъмен режим</button>
+        <button class="top-btn" id="ezikBtn" onclick="smeniEzika()">🇬🇧 English</button>
+      </div>
+    </div>
+
+    <p class="klas-tag" data-prevod="klasTag">Проект на 6В клас • Биология и ИТ</p>
+    <h1 data-prevod="zaglavie">ЖИВОТЪТ В ЧЕРНО МОРЕ</h1>
+    <p class="lozung" data-prevod="lozung">„ЧЕРНО МОРЕ Е ПЪЛНО С ЖИВОТ.“</p>
+    <p class="podzaglavie" data-prevod="podzaglavie">Открий • Изследвай • Опази нашето Българско Черноморие</p>
+
+    <div class="hero-butoni">
+      <a href="#vidove" class="btn-jalt" data-prevod="btnVidove">Разгледай видовете</a>
+      <a href="#igri" class="btn-zelen" data-prevod="btnIgri">Играй мини игри</a>
+      <a href="#test" class="btn-bql" data-prevod="btnTest">Направи теста</a>
+    </div>
+
+    <div class="hero-stat-lenta">
+      <div class="hero-stat-kletka">
+        <strong>378 км</strong>
+        <span data-prevod="stat1">Български бряг</span>
+      </div>
+      <div class="hero-stat-kletka">
+        <strong>2 212 м</strong>
+        <span data-prevod="stat2">Макс. дълбочина</span>
+      </div>
+      <div class="hero-stat-kletka">
+        <strong>17–18‰</strong>
+        <span data-prevod="stat3">Повърхн. соленост</span>
+      </div>
+      <div class="hero-stat-kletka">
+        <strong>12</strong>
+        <span data-prevod="stat4">Морски видове</span>
+      </div>
+    </div>
+
+    <div class="hero-valna" aria-hidden="true">
+      <svg viewBox="0 0 1200 28" preserveAspectRatio="none">
+        <path d="M0,14 C150,28 300,0 450,14 C600,28 750,0 900,14 C1050,28 1150,6 1200,14 L1200,28 L0,28 Z" fill="rgba(7,32,48,0.96)"></path>
+      </svg>
+    </div>
+  </header>
+
+  <!-- Лепкава навигация -->
+  <nav>
+    <a href="#za-moreto" data-prevod="nav1">1. Защо е специално</a>
+    <a href="#vidove" data-prevod="nav2">2. Животни и растения</a>
+    <a href="#brqg" data-prevod="nav3">3. Българският бряг</a>
+    <a href="#ekosistemi" data-prevod="nav4">4. Екосистеми</a>
+    <a href="#igri" data-prevod="nav5">5. Мини игри</a>
+    <a href="#test" data-prevod="nav6">6. Мини тест</a>
+  </nav>
+
+  <main>
+
+    <!-- Секция 1: Защо Черно море е специално -->
+    <section id="za-moreto">
+      <h2 data-prevod="s1Zaglavie">1. Защо Черно море е толкова специално?</h2>
+
+      <div class="uchenik-beleshka">
+        <div class="uchenik-beleshka-zaglavie" data-prevod="beleshkaZaglavie">📓 Ученическа бележка и Паспорт на изследователя — 6В клас (Варна)</div>
+        <p data-prevod="beleshkaTekst">
+          Направих този интерактивен сайт за нашия проект по Биология и ИТ в 6. клас след посещение на нос Калиакра и Варненския аквариум.
+          Изследвай разделите, за да събереш всички 6 печата в паспорта си!
+        </p>
+        <div class="pasport-pechati" id="pasportPechati"></div>
+      </div>
+
+      <div class="more-uvod-blok">
+        <div>
+          <p data-prevod="s1Tekst">
+            Много хора мислят, че Черно море е тъмно или празно, но всъщност <strong>то е пълно с невероятни животни и растения</strong>.
+            Свързано е със Средиземно море чрез пролива Босфор, а в него се вливат големи реки като Дунав, Днепър, Днестър и Камчия.
+          </p>
+          <p style="margin-top: 10px;" data-prevod="s1KlikPodskazka">
+            Натисни двата водни слоя по-долу, за да сравниш кислорода, солеността и морския живот:
+          </p>
+        </div>
+        <div class="satelit-box">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Black_Sea_Nasa_May_25_2004.jpg?width=800" alt="Сателитна снимка на Черно море от НАСА" onerror="snimkaGreshka(this, '🛰️', 'Сателитна снимка на Черно море');">
+          <div class="satelit-podpis" data-prevod="satelitPodpis">Сателитна снимка на Черно море от НАСА (MODIS)</div>
+        </div>
+      </div>
+
+      <div class="sravnenie-mreja">
+        <div class="sravnenie-karta">
+          <div class="sravnenie-karta-zaglavie" data-prevod="srav1Z">🧂 Соленост: 17,5‰ (2× по-сладко)</div>
+          <div class="sravnenie-skala"><div class="sravnenie-palnej" style="width: 50%;"></div></div>
+          <p style="font-size: 12px;" data-prevod="srav1T">Спрямо 35‰ в Средиземно море и океаните заради големите реки.</p>
+        </div>
+        <div class="sravnenie-karta">
+          <div class="sravnenie-karta-zaglavie" data-prevod="srav2Z">🫧 Кислороден слой: само горните 10%</div>
+          <div class="sravnenie-skala"><div class="sravnenie-palnej" style="width: 14%;"></div></div>
+          <p style="font-size: 12px;" data-prevod="srav2T">Целият морски живот е събран в горните 150–200 метра.</p>
+        </div>
+        <div class="sravnenie-karta">
+          <div class="sravnenie-karta-zaglavie" data-prevod="srav3Z">🌊 Водосборен басейн: 5× по-голям</div>
+          <div class="sravnenie-skala"><div class="sravnenie-palnej" style="width: 85%;"></div></div>
+          <p style="font-size: 12px;" data-prevod="srav3T">Реки от над 20 държави в Европа се оттичат към Черно море.</p>
+        </div>
+      </div>
+
+      <div class="fakt-kutiq">
+        <div class="fakt-tekst-blok">
+          <strong data-prevod="faktZaglavie">Знаете ли, че?</strong>
+          <p id="faktTekst" style="margin-top: 4px;"></p>
+        </div>
+        <button class="btn-fakt" onclick="sledva6tFakt()" data-prevod="btnSledva6tFakt">Следващ научен факт</button>
+      </div>
+
+      <div class="sloeve">
+        <div class="sloi-goren" onclick="pokajiSloiInfo('top')" data-prevod="sloiGoren">
+          Горен слой (0 – 150 м): Светъл, по-малко солен, много кислород, делфини, риби и морска трева
+        </div>
+        <div class="sloi-dalbok" onclick="pokajiSloiInfo('deep')" data-prevod="sloiDalbok">
+          Дълбок слой (под 200 м): Тъмен, без кислород (безкислородна зона), живеят само бактерии
+        </div>
+      </div>
+      <div id="sloiDetaliBox"></div>
+
+      <div class="hidrofon-blok">
+        <div class="hidrofon-zaglavie-red">
+          <strong data-prevod="hidrofonZaglavie">🎧 Подводен хидрофон от Черно море (Натисни, за да чуеш!)</strong>
+          <div class="ekvalaizer" id="ekvalaizer">
+            <span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+        <div class="hidrofon-butoni">
+          <button class="hidrofon-btn" onclick="sviriHidrofon('delfin')" data-prevod="hidroBtn1">🐬 Ехолокация на делфин</button>
+          <button class="hidrofon-btn" onclick="sviriHidrofon('valni')" data-prevod="hidroBtn2">🌊 Вълните край Калиакра</button>
+          <button class="hidrofon-btn" onclick="sviriHidrofon('mehurcheta')" data-prevod="hidroBtn3">🫧 Дълбоководни мехурчета</button>
+          <button class="hidrofon-btn" onclick="sviriHidrofon('sonar')" data-prevod="hidroBtn4">📡 Сонарен импулс</button>
+        </div>
+      </div>
+
+      <div class="veriga-blok">
+        <h3 data-prevod="verigaZaglavie">Хранителна верига в Черно море (Натисни всеки етап!)</h3>
+        <div class="veriga-etapi" id="verigaEtapi"></div>
+        <div id="verigaInfo"></div>
+      </div>
+    </section>
+
+    <!-- Секция 2: Черноморски животни и растения -->
+    <section id="vidove">
+      <h2 data-prevod="s2Zaglavie">2. Черноморски животни и растения</h2>
+      <p data-prevod="s2Tekst">Търси по име, избери група, отбележи любимите си видове със ❤️ или натисни карта за пълен профил:</p>
+
+      <div class="otkritiq-red">
+        <div class="otkritiq-bar" id="otkritiqBar">Полеви дневник: 0 / 12 Открити</div>
+        <div class="otkritiq-bar" id="lubimiBar">❤️ Любими: 0</div>
+      </div>
+
+      <div class="filtri-red">
+        <input type="text" id="tarsene" placeholder="Търси делфин, калкан, морска трева..." onkeyup="pokajiVidove()">
+        <button class="filtar aktiven" onclick="izberiGrupa('all', this)" data-prevod="fVsi4ki">Всички (12)</button>
+        <button class="filtar" onclick="izberiGrupa('fish-mammal', this)" data-prevod="fRibi">Делфини и риби</button>
+        <button class="filtar" onclick="izberiGrupa('invertebrate', this)" data-prevod="fBezgrabna4ni">Безгръбначни</button>
+        <button class="filtar" onclick="izberiGrupa('plant', this)" data-prevod="fRasteniq">Морски и плажни растения</button>
+        <button class="filtar" onclick="izberiGrupa('favorites', this)" data-prevod="fLubimi">❤️ Любими</button>
+      </div>
+
+      <div class="vidove-spisak" id="vidoveSpisak"></div>
+    </section>
+
+    <!-- Секция 3: Българското Черноморие -->
+    <section id="brqg">
+      <h2 data-prevod="s3Zaglavie">3. Нашето Българско Черноморие</h2>
+      <p data-prevod="s3Tekst">
+        България има 378 км брегова ивица — от скалисти брегове на север до пясъчни плажове и лонгозни гори на юг.
+        Натисни точка на картата или избери място:
+      </p>
+
+      <div class="brqg-blok">
+        <div class="brqg-mapa-box">
+          <svg class="brqg-mapa-svg" viewBox="0 0 220 340" aria-label="Карта на Българското Черноморие">
+            <rect width="220" height="340" fill="#0077b6" />
+            <path d="M 0,0 L 175,0 L 168,35 L 188,65 L 152,95 L 144,125 L 138,165 L 118,210 L 128,235 L 106,255 L 145,280 L 166,315 L 162,340 L 0,340 Z" fill="#d8f3dc" stroke="#52b788" stroke-width="2" />
+            <text x="166" y="185" fill="#003d66" font-size="11" font-weight="bold" text-anchor="middle">ЧЕРНО МОРЕ</text>
+            <text x="58" y="165" fill="#1b4332" font-size="11" font-weight="bold" text-anchor="middle">БЪЛГАРИЯ</text>
+
+            <g class="map-pin" onclick="pokajiMqsto(1)">
+              <circle id="pin1" cx="171" cy="24" r="8" fill="#ffd166" stroke="#102a43" stroke-width="2" />
+              <text x="157" y="28" fill="#102a43" font-size="10" font-weight="bold" text-anchor="end">Болата</text>
+            </g>
+            <g class="map-pin" onclick="pokajiMqsto(0)">
+              <circle id="pin0" cx="186" cy="64" r="8" fill="#ffd166" stroke="#102a43" stroke-width="2" />
+              <text x="172" y="68" fill="#102a43" font-size="10" font-weight="bold" text-anchor="end">Калиакра</text>
+            </g>
+            <g class="map-pin" onclick="pokajiMqsto(2)">
+              <circle id="pin2" cx="145" cy="118" r="8" fill="#ffd166" stroke="#102a43" stroke-width="2" />
+              <text x="131" y="122" fill="#102a43" font-size="10" font-weight="bold" text-anchor="end">Варна</text>
+            </g>
+            <g class="map-pin" onclick="pokajiMqsto(3)">
+              <circle id="pin3" cx="139" cy="158" r="8" fill="#ffd166" stroke="#102a43" stroke-width="2" />
+              <text x="125" y="162" fill="#102a43" font-size="10" font-weight="bold" text-anchor="end">Камчия</text>
+            </g>
+            <g class="map-pin" onclick="pokajiMqsto(4)">
+              <circle id="pin4" cx="112" cy="248" r="8" fill="#ffd166" stroke="#102a43" stroke-width="2" />
+              <text x="98" y="252" fill="#102a43" font-size="10" font-weight="bold" text-anchor="end">Бургас</text>
+            </g>
+            <g class="map-pin" onclick="pokajiMqsto(5)">
+              <circle id="pin5" cx="158" cy="304" r="8" fill="#ffd166" stroke="#102a43" stroke-width="2" />
+              <text x="144" y="308" fill="#102a43" font-size="10" font-weight="bold" text-anchor="end">Аркутино</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="brqg-butoni" id="brqgButoni"></div>
+        <div class="brqg-info" id="brqgInfo"></div>
+      </div>
+    </section>
+
+    <!-- Секция 4: Екосистеми и опазване -->
+    <section id="ekosistemi">
+      <h2 data-prevod="s4Zaglavie">4. Екосистеми и как да пазим морето</h2>
+      <p data-prevod="s4Tekst">Основни местообитания в Черно море и как да ги пазим чисти:</p>
+
+      <div class="eko-spisak">
+        <div class="eko-kutiq">
+          <div class="eko-snimka">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Irakli_Beach_August.jpg?width=640" alt="Пясъчни плажове и дюни" onerror="snimkaGreshka(this, '🏖️', 'Пясъчни плажове и дюни');">
+            <span class="snimka-iztochnik">📷 Плаж Иракли</span>
+          </div>
+          <div class="eko-tekst">
+            <h3 data-prevod="eko1Z">Пясъчни плажове и дюни</h3>
+            <p data-prevod="eko1T">Дом на морския ветрогон, пясъчната лилия, раци и морски птици. Дюните пазят сушата от зимните бури.</p>
+          </div>
+        </div>
+
+        <div class="eko-kutiq">
+          <div class="eko-snimka">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Cape_Kaliakra.jpg?width=640" alt="Скалисти брегове" onerror="snimkaGreshka(this, '🪨', 'Скалисти брегове');">
+            <span class="snimka-iztochnik">📷 Нос Калиакра</span>
+          </div>
+          <div class="eko-tekst">
+            <h3 data-prevod="eko2Z">Скалисти брегове</h3>
+            <p data-prevod="eko2T">Покрити с черни миди, морски жълъди и кафяви водорасли (Цистозира). Малките рибки се крият между скалите.</p>
+          </div>
+        </div>
+
+        <div class="eko-kutiq">
+          <div class="eko-snimka">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Zostera.jpg?width=640" alt="Подводни ливади" onerror="snimkaGreshka(this, '🌱', 'Подводни ливади');">
+            <span class="snimka-iztochnik">📷 Морска трева Зостера</span>
+          </div>
+          <div class="eko-tekst">
+            <h3 data-prevod="eko3Z">Подводни ливади</h3>
+            <p data-prevod="eko3T">Морската трева Зостера расте в плитки пясъчни заливи. Тя произвежда кислород и крие бебета морски кончета и риби.</p>
+          </div>
+        </div>
+
+        <div class="eko-kutiq">
+          <div class="eko-snimka">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Bolata_E2.jpg?width=640" alt="Открито море" onerror="snimkaGreshka(this, '🌊', 'Открито море');">
+            <span class="snimka-iztochnik">📷 Залив Болата</span>
+          </div>
+          <div class="eko-tekst">
+            <h3 data-prevod="eko4Z">Открито море (Пелагична зона)</h3>
+            <p data-prevod="eko4T">Тук плуват големи пасажи от цаца и хамсия, с които се хранят делфините и морските птици.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="pravila-kutiq">
+        <div class="pravila-baner">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Irakli_Beach_August.jpg?width=1024" alt="Чисто Българско Черноморие" onerror="snimkaGreshka(this, '♻️', 'Опази Черно море');">
+          <span class="snimka-iztochnik">📷 Дивият бряг на Иракли, България</span>
+        </div>
+        <h3 data-prevod="pravilaZ">Еко-обещание на 6В: Отбележи правилата, които ще спазваш!</h3>
+        <label class="obe6tanie-red">
+          <input type="checkbox" onchange="proveriObe6tanie(0, this)">
+          <span data-prevod="p1"><strong>Никога не оставяй боклук на плажа:</strong> Найлоновите торбички приличат на медузи за морските животни и замърсяват водата стотици години.</span>
+        </label>
+        <label class="obe6tanie-red">
+          <input type="checkbox" onchange="proveriObe6tanie(1, this)">
+          <span data-prevod="p2"><strong>Не късай защитени плажни цветя:</strong> Растения като пясъчната лилия и морския ветрогон са редки и защитени от закона в България.</span>
+        </label>
+        <label class="obe6tanie-red">
+          <input type="checkbox" onchange="proveriObe6tanie(2, this)">
+          <span data-prevod="p3"><strong>Не стъпвай върху пясъчните дюни:</strong> Използвай дървените пътеки, за да растат растенията спокойно.</span>
+        </label>
+        <label class="obe6tanie-red">
+          <input type="checkbox" onchange="proveriObe6tanie(3, this)">
+          <span data-prevod="p4"><strong>Уважавай рачетата и мидите:</strong> Оставяй живите раци, миди и морски кончета във водата.</span>
+        </label>
+        <label class="obe6tanie-red">
+          <input type="checkbox" onchange="proveriObe6tanie(4, this)">
+          <span data-prevod="p5"><strong>Използвай бутилка за многократна употреба:</strong> По-малко пластмасови бутилки означава по-чисто Черно море.</span>
+        </label>
+        <div class="obe6tanie-status" id="obe6tanieStatus">Отбелязани обещания: 0 / 5</div>
+      </div>
+    </section>
+
+    <!-- Секция 5: Черноморски мини игри -->
+    <section id="igri">
+      <h2 data-prevod="s5IgriZaglavie">5. Черноморски мини игри</h2>
+      <p data-prevod="s5IgriTekst">Избери игра по-долу, за да провериш рефлексите, паметта и знанията си за морето:</p>
+
+      <div class="igri-tabove">
+        <button class="igra-tab aktiven" onclick="izberiIgra('po4istvane', this)" data-prevod="tabIgra1">Почисти морето!</button>
+        <button class="igra-tab" onclick="izberiIgra('delfin', this)" data-prevod="tabIgra5">🐬 Делфински сонар</button>
+        <button class="igra-tab" onclick="izberiIgra('pamet', this)" data-prevod="tabIgra2">Морска памет</button>
+        <button class="igra-tab" onclick="izberiIgra('sloeve', this)" data-prevod="tabIgra3">Горен или дълбок слой?</button>
+        <button class="igra-tab" onclick="izberiIgra('gatanki', this)" data-prevod="tabIgra4">Кой съм аз? (Гатанки)</button>
+      </div>
+
+      <!-- Мини игра 1: Почисти морето! -->
+      <div class="igra-panel aktiven" id="panel-po4istvane">
+        <div class="igra-tablo">
+          <span id="po4istvaneTo4ki">Точки: 0</span>
+          <span id="po4istvaneKombo">Комбо: x1</span>
+          <span id="po4istvaneJivoti">Животи: ❤️❤️❤️</span>
+          <span id="po4istvaneVreme">Време: 30с</span>
+          <span id="po4istvaneRekord">Рекорд: 0</span>
+        </div>
+
+        <div class="chistota-bar-box">
+          <div id="chistotaBar"></div>
+        </div>
+
+        <div style="margin-bottom: 10px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+          <button class="btn-igra" onclick="startIgraPo4istvane()" data-prevod="btnStartPo4istvane">Започни играта</button>
+          <button class="btn-fakt" onclick="smeniMoreArena()" data-prevod="btnSmeniArena">Смени гледката от Черно море</button>
+          <button class="btn-fakt" id="trudnostBtn" onclick="smeniTrudnostPo4istvane()" data-prevod="btnTrudnostCalm">🌊 Режим: Спокойно море</button>
+        </div>
+
+        <div id="morePole">
+          <div class="more-overlay"></div>
+          <div class="more-lokaciq-etiket" id="moreLokaciqEtiket">Залив Болата, България</div>
+          <div class="more-start-ekran" id="moreStartEkran">
+            <h3 style="color: #fff3b0;" data-prevod="po4istvaneZaglavie">Почисти Черно море!</h3>
+            <p data-prevod="po4istvanePravila">Натискай пластмасовите боклуци (🛍️ 🥤 🍾 🥫 🛢️) за точки и ⭐ за бонус време! НЕ натискай животните (🐬 🐟 🦀 🐴)!</p>
+            <button class="btn-igra" onclick="startIgraPo4istvane()" data-prevod="btnStartPo4istvane">Започни играта</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Мини игра 2: Делфински сонар -->
+      <div class="igra-panel" id="panel-delfin">
+        <div class="igra-tablo">
+          <span id="delfinTo4ki">Точки: 0</span>
+          <span id="delfinRibi">Намерени рибки: 0</span>
+          <span id="delfinRekord">Рекорд: 0</span>
+        </div>
+        <div style="margin-bottom: 10px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+          <button class="btn-igra" onclick="startDelfinIgra()" data-prevod="btnStartDelfin">Плувай! (Старт)</button>
+          <button class="hud-sonar-btn" onclick="delfinSonarPulse()" data-prevod="btnDelfinSonar">📡 Сонарен импулс (S)</button>
+          <span style="font-size: 13px; font-weight: 600;" data-prevod="delfinPodskazka">Натисни / Space за плуване нагоре • Сонарът разкрива скрити рибки!</span>
+        </div>
+        <canvas id="delfinKanvas"></canvas>
+      </div>
+
+      <!-- Мини игра 3: Морска памет -->
+      <div class="igra-panel" id="panel-pamet">
+        <div class="igra-tablo">
+          <span id="pametDvoiki">Открити двойки: 0 / 6</span>
+          <span id="pametHodove">Ходове: 0</span>
+          <button class="btn-igra" onclick="napraviPamet()" data-prevod="btnNovaPamet">Разбъркай отново</button>
+        </div>
+        <div id="pametPobedaBox"></div>
+        <div class="pamet-mreja" id="pametMreja"></div>
+      </div>
+
+      <!-- Мини игра 4: Горен или дълбок слой? -->
+      <div class="igra-panel" id="panel-sloeve">
+        <div class="igra-tablo">
+          <span id="sloiSeriq">Серия: 0</span>
+          <span id="sloiRekord">Най-добра серия: 0</span>
+        </div>
+        <div class="sloi-igra-kutiq">
+          <img id="sloiKartaSnimka" class="sloi-karta-snimka" src="https://commons.wikimedia.org/wiki/Special:FilePath/Tursiops_truncatus_01.jpg?width=640" alt="Морски вид" onerror="this.style.display='none';">
+          <h3 id="sloiKartaIme">Черноморска афала</h3>
+          <p id="sloiKartaPodskazka" style="font-size: 14px; margin-top: 4px;"></p>
+          <div class="sloi-butoni">
+            <button class="btn-sloi-goren" id="btnSloiGoren" onclick="proveriSloi('top')" data-prevod="btnSloiTop">Горен слой (0 – 150 м)</button>
+            <button class="btn-sloi-dalbok" id="btnSloiDalbok" onclick="proveriSloi('deep')" data-prevod="btnSloiDeep">Дълбок слой (под 200 м)</button>
+          </div>
+          <p id="sloiOtgovor" style="margin-top: 12px; font-weight: 700; font-size: 14px;"></p>
+        </div>
+      </div>
+
+      <!-- Мини игра 5: Кой съм аз? Гатанки -->
+      <div class="igra-panel" id="panel-gatanki">
+        <div class="igra-tablo">
+          <span id="gatankaNomer">Гатанка 1 / 6</span>
+          <span id="gatankaTo4ki">Познати: 0</span>
+          <button class="btn-igra" onclick="sledva6taGatanka()" data-prevod="btnSledva6taGatanka">Следваща гатанка</button>
+        </div>
+        <div class="gatanka-kutiq">
+          <div class="gatanka-snimka-box">
+            <img id="gatankaSnimka" class="gatanka-zamaglena" src="https://commons.wikimedia.org/wiki/Special:FilePath/Mytilus_galloprovincialis.jpg?width=640" alt="Загадъчен вид" onerror="this.style.display='none';">
+          </div>
+          <p id="gatankaTekst" style="font-size: 16px; font-weight: 700;"></p>
+          <div class="gatanka-opcii" id="gatankaOpcii"></div>
+          <p id="gatankaRezulat" style="margin-top: 12px; font-weight: 700; font-size: 14px;"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Секция 6: Мини тест -->
+    <section id="test">
+      <h2 data-prevod="s6Zaglavie">6. Провери знанията си (Мини тест на 6В)</h2>
+      <p data-prevod="s6Tekst">Можеш ли да изкараш 7 от 7? Избери отговор за всеки въпрос:</p>
+
+      <div class="to4ki-box" id="to4kiBox">Твоят резултат: 0 / 7</div>
+      <div class="quiz-progres-box">
+        <div id="quizProgresBar"></div>
+      </div>
+
+      <div id="testVaprosi"></div>
+      <div id="diplomaBox"></div>
+
+      <button class="btn-restart" onclick="restartTest()" data-prevod="btnRestart">Започни теста отначало</button>
+    </section>
+
+  </main>
+
+  <!-- Модален прозорец за подробности за вид -->
+  <div class="modal-fon" id="vidModal" onclick="zatvoriVidModal(event)">
+    <div class="modal-kutiq">
+      <div class="modal-snimka">
+        <img id="modalSnimka" src="" alt="Снимка на вида" onerror="snimkaGreshka(this, '🐬', 'Черноморски вид');">
+      </div>
+      <div class="modal-tqlo">
+        <span class="tag" id="modalTag"></span>
+        <h3 id="modalIme" style="font-size: 22px; margin-top: 4px;"></h3>
+        <p class="latinsko" id="modalLatinsko"></p>
+        <p id="modalMestoobitanie"></p>
+        <p id="modalHrana"></p>
+        <p id="modalFakt"></p>
+        <span class="statut" id="modalStatut"></span>
+        <div class="modal-nav-red">
+          <button class="btn-fakt" onclick="navigiraiVidModal(-1)" data-prevod="btnPredi6enVid">← Предишен</button>
+          <button class="btn-restart" onclick="zatvoriVidModalDirektno()" data-prevod="btnZatvori">Затвори</button>
+          <button class="btn-fakt" onclick="navigiraiVidModal(1)" data-prevod="btnSledva6tVid">Следващ →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Футър -->
+  <footer>
+    <p><strong data-prevod="footer1">Направено от ученик от 6В клас • Проект по Биология и ИТ</strong></p>
+    <p class="sources" data-prevod="footer2">Източници и реални снимки: Wikimedia Commons, NASA Earth Observatory, IUCN Red List, Черноморска комисия, МОСВ</p>
+    <p><a href="#nachalo" data-prevod="nagore">Обратно горе</a></p>
+  </footer>
+
+  <script src="js/state.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/sections.js"></script>
+  <script src="js/games.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
